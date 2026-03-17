@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa pra você ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Tela inicial */
+#inicio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Tela principal */
+#conteudo {
+    display: none;
+    padding: 20px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+}
+
+/* Corações */
+.coracao {
+    position: absolute;
+    color: #ff4d6d;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tela 1 -->
+<div id="inicio">
+    <h2>🔒 Área secreta</h2>
+    <p>Somente para alguém muito especial...</p>
+    <button onclick="entrar()">Entrar ❤️</button>
+</div>
+
+<!-- Tela 2 -->
+<div id="conteudo">
+    <h1>Oi, meu amor ❤️</h1>
+    <p>
+        Eu não sou muito bom com palavras...<br><br>
+        Mas eu precisava te dizer uma coisa:<br><br>
+        Você é a melhor parte do meu dia.<br>
+        A pessoa que eu penso quando acordo<br>
+        e antes de dormir... 💭<br><br>
+        Eu te amo muito, Cecília 💖
+    </p>
+
+    <button onclick="mensagemFinal()">Clique aqui 💌</button>
+
+    <p id="final" style="display:none; font-size:20px; margin-top:20px;">
+        Quero viver muitos momentos ao seu lado ❤️
+    </p>
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function entrar() {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("conteudo").style.display = "block";
+    document.getElementById("musica").play();
+
+    // criar corações
+    setInterval(criarCoracao, 300);
+}
+
+function mensagemFinal() {
+    document.getElementById("final").style.display = "block";
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "❤️";
+
+    coracao.style.left = Math.random() * 100 + "vw";
+    coracao.style.fontSize = Math.random() * 20 + 20 + "px";
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
